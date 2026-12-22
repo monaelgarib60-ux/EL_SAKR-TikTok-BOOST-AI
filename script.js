@@ -9,55 +9,50 @@ const pages = {
       <div class="stat-card">
         <span>📊 تحليل الحساب</span>
         <div class="number">AI</div>
-        <p>اكتشف نقاط القوة والضعف.</p>
+        <p>حلل أرقام حسابك.</p>
       </div>
       <div class="stat-card">
-        <span>🔥 أفكار المحتوى</span>
+        <span>🔥 أفكار الفيديوهات</span>
         <div class="number">Ideas</div>
-        <p>اكتشف أفكار فيديوهات جديدة.</p>
+        <p>اكتشف أفكاراً جديدة.</p>
       </div>
       <div class="stat-card">
         <span>#️⃣ الهاشتاجات</span>
         <div class="number">Tags</div>
-        <p>أنشئ هاشتاجات مناسبة لمحتواك.</p>
+        <p>أنشئ هاشتاجات مناسبة.</p>
       </div>
       <div class="stat-card">
         <span>🚀 تحسين الفيديو</span>
         <div class="number">PRO</div>
-        <p>حسّن عنوان ووصف الفيديو.</p>
+        <p>حسّن محتواك.</p>
       </div>
     </div>
-
     <div class="card">
       <h3>🦅 مرحباً بك في EL_SAKR</h3>
-      <p>من هنا تقدر تستخدم أدوات تحليل المحتوى وتحسين فرص انتشار فيديوهاتك.</p>
-    </div>
-
-    <div class="card">
-      <h3>ابدأ الآن</h3>
-      <p>اختار القسم اللي عاوز تستخدمه من القائمة الجانبية.</p>
+      <p>استخدم أدوات الصقر لتحسين المحتوى وزيادة فرص الوصول الحقيقي.</p>
     </div>
   `,
 
   analysis: `
     <div class="card">
-      <h3>📊 تحليل حساب تيك توك</h3>
-      <p>أدخل بيانات حسابك لتحصل على تحليل مبدئي.</p>
+      <h3>📊 تحليل الحساب</h3>
       <input id="accountName" placeholder="@username">
       <input id="followers" type="number" min="0" placeholder="عدد المتابعين">
       <input id="views" type="number" min="0" placeholder="متوسط المشاهدات">
-      <input id="likes" type="number" min="0" placeholder="متوسط الإعجابات">
-      <button class="primary-btn" onclick="analyzeAccount()">حلل حسابي</button>
+      <input id="likes" type="number" min="0" placeholder="الإعجابات">
+      <input id="comments" type="number" min="0" placeholder="التعليقات">
+      <input id="shares" type="number" min="0" placeholder="المشاركات">
+      <button class="primary-btn" onclick="analyzeAccount()">حلل الحساب</button>
       <div id="analysisResult"></div>
     </div>
   `,
 
   ideas: `
     <div class="card">
-      <h3>💡 مولّد أفكار الفيديوهات</h3>
-      <p>اكتب مجال حسابك.</p>
-      <input id="ideaTopic" placeholder="مثلاً: كرة القدم">
-      <button class="primary-btn" onclick="generateIdeas()">اقترح أفكاراً</button>
+      <h3>💡 مولّد الأفكار</h3>
+      <input id="ideaTopic" placeholder="مجال المحتوى">
+      <button class="primary-btn" onclick="generateIdeas()">إنشاء أفكار</button>
+      <button class="primary-btn" onclick="generateIdeasAI()">توليد بالذكاء الاصطناعي</button>
       <div id="ideasResult"></div>
     </div>
   `,
@@ -66,7 +61,14 @@ const pages = {
     <div class="card">
       <h3>#️⃣ مولّد الهاشتاجات</h3>
       <input id="tagTopic" placeholder="موضوع الفيديو">
+      <select id="tagCategory">
+        <option value="general">عام</option>
+        <option value="football">كرة القدم</option>
+        <option value="gaming">ألعاب</option>
+        <option value="entertainment">ترفيه</option>
+      </select>
       <button class="primary-btn" onclick="generateHashtags()">إنشاء هاشتاجات</button>
+      <button class="primary-btn" onclick="generateHashtagsAI()">هاشتاجات بالذكاء الاصطناعي</button>
       <div id="tagsResult"></div>
     </div>
   `,
@@ -74,8 +76,8 @@ const pages = {
   captions: `
     <div class="card">
       <h3>✍️ الكابشن الذكي</h3>
-      <textarea id="captionTopic" placeholder="اشرح محتوى الفيديو..."></textarea>
-      <button class="primary-btn" onclick="generateCaption()">إنشاء كابشن</button>
+      <textarea id="captionTopic" placeholder="اكتب وصف الفيديو"></textarea>
+      <button class="primary-btn" onclick="generateCaptionAI()">إنشاء كابشن بالذكاء الاصطناعي</button>
       <div id="captionResult"></div>
     </div>
   `,
@@ -83,7 +85,6 @@ const pages = {
   schedule: `
     <div class="card">
       <h3>📅 تنظيم مواعيد النشر</h3>
-      <p>حدد موعد النشر الذي تريد تذكّرَه.</p>
       <input id="postDate" type="datetime-local">
       <button class="primary-btn" onclick="saveSchedule()">حفظ الموعد</button>
       <div id="scheduleResult"></div>
@@ -93,8 +94,8 @@ const pages = {
   optimizer: `
     <div class="card">
       <h3>🚀 تحسين الفيديو</h3>
-      <textarea id="videoDescription" placeholder="اكتب فكرة الفيديو أو وصفه..."></textarea>
-      <button class="primary-btn" onclick="optimizeVideo()">حلل وحسّن الفيديو</button>
+      <textarea id="videoDescription" placeholder="اكتب فكرة الفيديو"></textarea>
+      <button class="primary-btn" onclick="optimizeVideo()">تحسين الفيديو</button>
       <div id="optimizerResult"></div>
     </div>
   `
@@ -113,9 +114,7 @@ function openPage(page) {
 }
 
 document.querySelectorAll(".nav-item").forEach(button => {
-  button.addEventListener("click", () => {
-    openPage(button.dataset.page);
-  });
+  button.addEventListener("click", () => openPage(button.dataset.page));
 });
 
 menuBtn.addEventListener("click", () => {
@@ -124,110 +123,125 @@ menuBtn.addEventListener("click", () => {
 
 function showResult(id, message) {
   const element = document.getElementById(id);
-  if (element) {
-    element.innerHTML = "";
-    const box = document.createElement("div");
-    box.className = "result";
-    box.textContent = message;
-    element.appendChild(box);
-  }
+  if (!element) return;
+
+  const box = document.createElement("div");
+  box.className = "result";
+  box.textContent = message;
+  element.replaceChildren(box);
 }
 
 function analyzeAccount() {
-  const name = document.getElementById("accountName").value.trim();
-  const followers = Number(document.getElementById("followers").value);
-  const views = Number(document.getElementById("views").value);
-  const likes = Number(document.getElementById("likes").value);
+  const fields = ["followers", "views", "likes", "comments", "shares"];
+  const values = {};
 
-  if (!name || !Number.isFinite(followers) ||
-      !Number.isFinite(views) || !Number.isFinite(likes) ||
-      followers < 0 || views < 0 || likes < 0 ||
-      !Number.isSafeInteger(followers) ||
-      !Number.isSafeInteger(views) ||
-      !Number.isSafeInteger(likes)) {
-    return showResult("analysisResult", "من فضلك أدخل بيانات صحيحة.");
+  for (const field of fields) {
+    const raw = document.getElementById(field).value;
+    const value = Number(raw);
+
+    if (raw === "" || !Number.isSafeInteger(value) || value < 0) {
+      return showResult("analysisResult", "راجع الأرقام وأدخل قيماً صحيحة.");
+    }
+
+    values[field] = value;
   }
 
-  const ratio = views > 0 ? (likes / views) * 100 : 0;
+  const result = TikTokAnalysis.analyze(values);
 
-  let advice = ratio >= 8
-    ? "تفاعل الإعجابات جيد وفق هذه البيانات."
-    : "جرّب تحسين بداية الفيديو وتشجيع الجمهور على التفاعل.";
+  if (result.error) {
+    return showResult("analysisResult", result.error);
+  }
 
   showResult(
     "analysisResult",
-    `الحساب: ${name}\nالمتابعون: ${followers.toLocaleString("ar-EG")}\nالمشاهدات: ${views.toLocaleString("ar-EG")}\nمتوسط نسبة الإعجابات إلى المشاهدات: ${ratio.toFixed(2)}%\n\n${advice}\n\nهذا تحليل مبدئي للبيانات التي أدخلتها وليس بيانات مباشرة من تيك توك.`
+    `مستوى التفاعل: ${result.level}\nنسبة التفاعل: ${result.engagement}\nنسبة المشاهدات للمتابعين: ${result.viewRatio}\n\nنصائح:\n${result.tips.join("\n")}`
   );
 }
 
 function generateIdeas() {
-  const topic = document.getElementById("ideaTopic").value.trim();
-  if (!topic) return showResult("ideasResult", "اكتب مجال حسابك أولاً.");
+  const topic = document.getElementById("ideaTopic").value;
+  const result = VideoIdeas.generate(topic);
 
-  const ideas = [
-    `اعمل فيديو: 5 حقائق لا تعرفها عن ${topic}.`,
-    `اعرض قصة مثيرة مرتبطة بـ ${topic}.`,
-    `اعمل مقارنة بين أشهر الأشياء في ${topic}.`,
-    `جاوب عن سؤال مشهور في مجال ${topic}.`,
-    `اعرض معلومة مفاجئة عن ${topic}.`
-  ];
+  if (result.error) {
+    return showResult("ideasResult", result.error);
+  }
 
-  showResult("ideasResult", ideas.join("\n\n"));
+  showResult("ideasResult", VideoIdeas.format(result));
+}
+
+async function generateIdeasAI() {
+  const topic = document.getElementById("ideaTopic").value;
+
+  try {
+    showResult("ideasResult", "جاري إنشاء الأفكار...");
+    const result = await SakrAI.generateIdeas(topic);
+    showResult("ideasResult", result);
+  } catch (error) {
+    showResult("ideasResult", error.message);
+  }
 }
 
 function generateHashtags() {
-  const topic = document.getElementById("tagTopic").value.trim();
-  if (!topic) return showResult("tagsResult", "اكتب موضوع الفيديو أولاً.");
+  const topic = document.getElementById("tagTopic").value;
+  const category = document.getElementById("tagCategory").value;
+  const result = HashtagGenerator.generate(topic, category);
 
-  const tags = [
-    "#تيك_توك",
-    "#اكسبلور",
-    "#محتوى",
-    "#ترند",
-    "#ForYou",
-    "#FYP",
-    "#" + topic.replace(/\s+/g, "_")
-  ];
+  if (result.error) {
+    return showResult("tagsResult", result.error);
+  }
 
-  showResult("tagsResult", tags.join(" "));
+  showResult("tagsResult", result.join(" "));
 }
 
-function generateCaption() {
-  const topic = document.getElementById("captionTopic").value.trim();
-  if (!topic) return showResult("captionResult", "اكتب وصف الفيديو أولاً.");
+async function generateHashtagsAI() {
+  const topic = document.getElementById("tagTopic").value;
 
-  const caption =
-    `🔥 ${topic}\n\nإيه رأيكم؟ شاركونا في التعليقات 👇\n\n#تيك_توك #اكسبلور #محتوى`;
+  try {
+    showResult("tagsResult", "جاري إنشاء الهاشتاجات...");
+    const result = await SakrAI.generateHashtags(topic);
+    showResult("tagsResult", result);
+  } catch (error) {
+    showResult("tagsResult", error.message);
+  }
+}
 
-  showResult("captionResult", caption);
+async function generateCaptionAI() {
+  const topic = document.getElementById("captionTopic").value;
+
+  try {
+    showResult("captionResult", "جاري إنشاء الكابشن...");
+    const result = await SakrAI.generateCaption(topic);
+    showResult("captionResult", result);
+  } catch (error) {
+    showResult("captionResult", error.message);
+  }
 }
 
 function saveSchedule() {
-  const date = document.getElementById("postDate").value;
-  if (!date) return showResult("scheduleResult", "حدد موعد النشر أولاً.");
+  const value = document.getElementById("postDate").value;
+  const date = new Date(value);
 
-  const selected = new Date(date);
-
-  if (Number.isNaN(selected.getTime()) || selected <= new Date()) {
-    return showResult("scheduleResult", "اختار موعداً مستقبلياً صحيحاً.");
+  if (!value || Number.isNaN(date.getTime()) || date <= new Date()) {
+    return showResult("scheduleResult", "اختر موعداً مستقبلياً صحيحاً.");
   }
 
   showResult(
     "scheduleResult",
-    "تم تسجيل الموعد في هذه الجلسة: " +
-    selected.toLocaleString("ar-EG") +
-    "\nهذه الميزة لا تنشر الفيديو تلقائياً."
+    "موعد النشر المسجل: " + date.toLocaleString("ar-EG") +
+    "\nهذا تذكير فقط ولا ينشر الفيديو تلقائياً."
   );
 }
 
-function optimizeVideo() {
-  const description = document.getElementById("videoDescription").value.trim();
-  if (!description) return showResult("optimizerResult", "اكتب وصف الفيديو أولاً.");
+async function optimizeVideo() {
+  const description = document.getElementById("videoDescription").value;
 
-  showResult(
-    "optimizerResult",
-    `فكرة الفيديو: ${description}\n\nنصائح التحسين:\n1- ابدأ بلقطة تشد الانتباه.\n2- اجعل الفكرة واضحة من البداية.\n3- استخدم نصاً واضحاً على الشاشة.\n4- أضف نهاية تشجع المشاهد على التفاعل.\n5- اجعل العنوان مرتبطاً بمحتوى الفيديو.\n\nهذه اقتراحات أولية وليست تحليلاً بالذكاء الاصطناعي بعد.`
-  );
+  try {
+    showResult("optimizerResult", "جاري تحسين المحتوى...");
+    const result = await VideoOptimizer.optimize(description);
+    showResult("optimizerResult", result);
+  } catch (error) {
+    showResult("optimizerResult", error.message);
+  }
 }
 
 openPage("home");
